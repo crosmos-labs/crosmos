@@ -128,6 +128,9 @@ export async function POST(req: Request) {
 		system,
 		messages: await convertToModelMessages(messages),
 		maxOutputTokens: MAX_OUTPUT_TOKENS,
+		providerOptions: {
+			openai: { store: false },
+		},
 		stopWhen: stepCountIs(3),
 		// Smooth the token cadence into steady word-by-word output (typing feel).
 		experimental_transform: smoothStream({ delayInMs: 15, chunking: "word" }),
@@ -136,6 +139,8 @@ export async function POST(req: Request) {
 				description:
 					"Search the user's Crosmos memory for relevant facts, notes, and prior context. " +
 					"Use this to ground answers before responding.",
+				// Keep the limit optional in the Responses API tool schema.
+				strict: false,
 				inputSchema: z.object({
 					query: z.string().describe("Natural-language search query"),
 					limit: z
