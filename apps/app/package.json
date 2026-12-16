@@ -11,7 +11,7 @@
 		"clean": "rm -rf .next"
 	},
 	"dependencies": {
-		"@ai-sdk/anthropic": "^3.0.81",
+		"@ai-sdk/openai": "^3.0.145",
 		"@ai-sdk/react": "^3.0.195",
 		"@calcom/embed-react": "^1.5.3",
 		"@crosmos/graph": "workspace:*",

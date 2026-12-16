@@ -1,6 +1,6 @@
 import "server-only";
 
-import { anthropic } from "@ai-sdk/anthropic";
+import { openai } from "@ai-sdk/openai";
 import type { LanguageModel } from "ai";
 import { MODELS } from "./models";
 
@@ -17,7 +17,7 @@ export function resolveModel(id: string): LanguageModel {
 	if (!meta) throw new Error(`Unknown model id: ${id}`);
 
 	switch (meta.provider) {
-		case "anthropic":
-			return anthropic(meta.id);
+		case "openai":
+			return openai.responses(meta.id);
 	}
 }
