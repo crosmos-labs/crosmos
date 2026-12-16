@@ -129,7 +129,7 @@ export async function POST(req: Request) {
 		messages: await convertToModelMessages(messages),
 		maxOutputTokens: MAX_OUTPUT_TOKENS,
 		providerOptions: {
-			openai: { store: false },
+			openai: { reasoningEffort: "low", store: false },
 		},
 		stopWhen: stepCountIs(3),
 		// Smooth the token cadence into steady word-by-word output (typing feel).
