@@ -31,7 +31,7 @@ import {
 	MemorySaveChip,
 	MemorySearchCard,
 } from "@/components/playground/tool-cards";
-import { ClaudeAI } from "@/components/shared/provider-logos";
+import { OpenAI } from "@/components/shared/provider-logos";
 import { useSpaces } from "@/hooks/use-spaces";
 import {
 	DEFAULT_MODEL_ID,
@@ -42,8 +42,8 @@ import {
 	type ProviderId,
 } from "@/lib/ai/models";
 
-const PROVIDER_LOGOS: Record<ProviderId, typeof ClaudeAI> = {
-	anthropic: ClaudeAI,
+const PROVIDER_LOGOS: Record<ProviderId, typeof OpenAI> = {
+	openai: OpenAI,
 };
 
 // Shared spring so position, height, and the button reflow all morph in unison.

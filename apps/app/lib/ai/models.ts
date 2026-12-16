@@ -10,7 +10,7 @@
  * catalog when rotating models; a stale id only fails at first real send.
  */
 
-export type ProviderId = "anthropic";
+export type ProviderId = "openai";
 
 export interface ModelMeta {
 	/** Provider model id — also the allowlist key sent from the client. */
@@ -19,21 +19,21 @@ export interface ModelMeta {
 	provider: ProviderId;
 }
 
-export const MODELS: readonly ModelMeta[] = [
-	{ id: "claude-sonnet-4-6", label: "Sonnet 4.6", provider: "anthropic" },
-];
+export const DEFAULT_MODEL_ID = "gpt-6-luna";
 
-export const DEFAULT_MODEL_ID = "claude-sonnet-4-6";
+export const MODELS: readonly ModelMeta[] = [
+	{ id: DEFAULT_MODEL_ID, label: "GPT-6 Luna", provider: "openai" },
+];
 
 // Max characters in a single user message; enforced server-side, shown as a
 // live counter client-side.
 export const MAX_INPUT_CHARS = 8000;
 
 export const PROVIDER_LABELS: Record<ProviderId, string> = {
-	anthropic: "Anthropic",
+	openai: "OpenAI",
 };
 
-export const PROVIDER_ORDER: readonly ProviderId[] = ["anthropic"];
+export const PROVIDER_ORDER: readonly ProviderId[] = ["openai"];
 
 export function isValidModelId(id: string): boolean {
 	return MODELS.some((m) => m.id === id);
